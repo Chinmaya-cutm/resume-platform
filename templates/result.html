@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Resume Analysis</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <nav class="navbar">
+
+        <h2>ATS Resume Analyzer</h2>
+
+        <div>
+
+            <a href="/">Home</a>
+
+            <a href="/dashboard">Dashboard</a>
+
+            <a href="/logout">Logout</a>
+
+        </div>
+
+    </nav>
+
+    <!-- =========================
+         RESULT SECTION
+    ========================== -->
+
+    <div class="container">
+
+        <!-- ATS SCORE -->
+
+        <div class="card">
+
+            <h1>ATS Match Score</h1>
+
+            <h1>{{ ats_score }}%</h1>
+
+            <h2>Grade: {{ grade }}</h2>
+
+        </div>
+
+        <!-- EMAIL REPORT -->
+
+        <div class="card">
+
+            <h2>Email Report</h2>
+
+            <form action="/send_email"
+                  method="POST">
+
+                <input type="email"
+                       name="email"
+                       placeholder="Enter Email"
+                       required>
+
+                <input type="hidden"
+                       name="ats_score"
+                       value="{{ ats_score }}">
+
+                <input type="hidden"
+                       name="grade"
+                       value="{{ grade }}">
+
+                <br><br>
+
+                <button type="submit">
+
+                    Send Report
+
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- DETECTED SKILLS -->
+
+        <div class="card">
+
+            <h2>Detected Skills</h2>
+
+            <ul>
+
+                {% for skill in skills %}
+
+                <li>{{ skill }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        <!-- MISSING SKILLS -->
+
+        <div class="card">
+
+            <h2>Missing Skills</h2>
+
+            <ul>
+
+                {% for skill in missing_skills %}
+
+                <li>{{ skill }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        <!-- CAREER ADVICE -->
+
+        <div class="card">
+
+            <h2>Career Advice</h2>
+
+            <ul>
+
+                {% for advice in career_advice %}
+
+                <li>{{ advice }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        <!-- PROJECT RECOMMENDATIONS -->
+
+        <div class="card">
+
+            <h2>Project Recommendations</h2>
+
+            <ul>
+
+                {% for project in project_recommendations %}
+
+                <li>{{ project }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        <!-- STRENGTHS -->
+
+        <div class="card">
+
+            <h2>Strengths</h2>
+
+            <ul>
+
+                {% for strength in strengths %}
+
+                <li>{{ strength }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        <!-- WEAKNESSES -->
+
+        <div class="card">
+
+            <h2>Weaknesses</h2>
+
+            <ul>
+
+                {% for weakness in weaknesses %}
+
+                <li>{{ weakness }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        <!-- SUGGESTIONS -->
+
+        <div class="card">
+
+            <h2>Suggestions</h2>
+
+            <ul>
+
+                {% for suggestion in suggestions %}
+
+                <li>{{ suggestion }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        <!-- EXTRACTED TEXT -->
+
+        <div class="card">
+
+            <h2>Extracted Resume Text</h2>
+
+            <pre>{{ extracted_text }}</pre>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <p>
+
+            Resume Platform © 2025
+
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

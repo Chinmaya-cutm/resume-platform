@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Resume Platform</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <nav class="navbar">
+
+        <h2>Resume Platform</h2>
+
+        <div>
+
+            <a href="/">Home</a>
+
+            <a href="/builder">Resume Builder</a>
+
+            <a href="/dashboard">Dashboard</a>
+
+            <a href="/profile">Profile</a>
+
+            <a href="/admin">Admin</a>
+
+            {% if session.get("user") %}
+
+                <span class="welcome">
+
+                    Welcome, {{ session["user"] }}
+
+                </span>
+
+                <a href="/logout">Logout</a>
+
+            {% else %}
+
+                <a href="/login">Login</a>
+
+                <a href="/register">Register</a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+    <!-- =========================
+         HERO SECTION
+    ========================== -->
+
+    <div class="hero">
+
+        <h1>AI ATS Resume Analyzer</h1>
+
+        <p>
+
+            Upload your resume,
+            compare with job descriptions,
+            calculate ATS score,
+            and improve your resume instantly.
+
+        </p>
+
+    </div>
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <div class="container">
+
+        <!-- ATS ANALYZER -->
+
+        <div class="card">
+
+            <h2>ATS Resume Analyzer</h2>
+
+            <p>
+
+                Upload your resume and paste
+                the Job Description (JD).
+
+            </p>
+
+            <form action="/upload"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <!-- RESUME -->
+
+                <input type="file"
+                       name="resume"
+                       required>
+
+                <br><br>
+
+                <!-- JOB DESCRIPTION -->
+
+                <textarea
+                    name="job_description"
+                    rows="8"
+                    cols="50"
+                    placeholder="Paste Job Description Here"
+                    required></textarea>
+
+                <br><br>
+
+                <!-- JD MEANING -->
+
+                <p>
+
+                    <b>Job Description (JD):</b>
+
+                    The skills, qualifications,
+                    and technologies required
+                    for a specific job role.
+
+                </p>
+
+                <br>
+
+                <button type="submit">
+
+                    Analyze Resume
+
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- RESUME BUILDER -->
+
+        <div class="card">
+
+            <h2>Resume Builder</h2>
+
+            <p>
+
+                Create professional resumes
+                instantly using templates.
+
+            </p>
+
+            <a href="/builder">
+
+                <button>
+
+                    Open Resume Builder
+
+                </button>
+
+            </a>
+
+        </div>
+
+        <!-- FEATURES -->
+
+        <div class="card">
+
+            <h2>Platform Features</h2>
+
+            <ul>
+
+                <li>ATS Score Analysis</li>
+
+                <li>Resume Skill Detection</li>
+
+                <li>Job Description Matching</li>
+
+                <li>Email ATS Reports</li>
+
+                <li>Resume Builder</li>
+
+                <li>Admin Dashboard</li>
+
+                <li>Resume Suggestions</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <p>
+
+            Resume Platform © 2025
+
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

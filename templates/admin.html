@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Admin Panel</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <h2>Admin Panel</h2>
+
+        <div>
+
+            <a href="/">Home</a>
+
+            <a href="/logout">Logout</a>
+
+        </div>
+
+    </nav>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h1>Platform Analytics</h1>
+
+            <h2>Total Users: {{ total_users }}</h2>
+
+            <h2>Total Resumes: {{ total_resumes }}</h2>
+
+        </div>
+
+        <!-- USERS -->
+
+        <div class="card">
+
+            <h1>All Users</h1>
+
+            {% for user in users %}
+
+                <p>
+
+                    {{ user.username }}
+
+                    <a href="/delete_user/{{ user.id }}">
+
+                        <button>
+
+                            Delete User
+
+                        </button>
+
+                    </a>
+
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- RESUMES -->
+
+        <div class="card">
+
+            <h1>All Resumes</h1>
+
+            {% for resume in resumes %}
+
+                <p>
+
+                    {{ resume.name }}
+
+                    ({{ resume.username }})
+
+                    <a href="/admin_delete_resume/{{ resume.id }}">
+
+                        <button>
+
+                            Delete Resume
+
+                        </button>
+
+                    </a>
+
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

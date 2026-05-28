@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Generated Resume</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container {{ template }}">
+
+        <div class="card">
+
+            <h1>{{ name }}</h1>
+
+            <p>Email: {{ email }}</p>
+
+            <p>Phone: {{ phone }}</p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Skills</h2>
+
+            <p>{{ skills }}</p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Education</h2>
+
+            <p>{{ education }}</p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Projects</h2>
+
+            <p>{{ projects }}</p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Experience</h2>
+
+            <p>{{ experience }}</p>
+
+        </div>
+
+        <br>
+
+        <form action="/download_resume"
+              method="POST">
+
+            <input type="hidden"
+                   name="name"
+                   value="{{ name }}">
+
+            <input type="hidden"
+                   name="email"
+                   value="{{ email }}">
+
+            <input type="hidden"
+                   name="phone"
+                   value="{{ phone }}">
+
+            <input type="hidden"
+                   name="skills"
+                   value="{{ skills }}">
+
+            <input type="hidden"
+                   name="education"
+                   value="{{ education }}">
+
+            <input type="hidden"
+                   name="projects"
+                   value="{{ projects }}">
+
+            <input type="hidden"
+                   name="experience"
+                   value="{{ experience }}">
+
+            <button type="submit">
+
+                Download PDF
+
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

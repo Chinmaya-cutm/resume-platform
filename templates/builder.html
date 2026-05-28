@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Resume Builder</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Resume Builder</h1>
+
+        <form action="/generate_resume"
+              method="POST">
+
+            <input type="text"
+                   name="name"
+                   placeholder="Full Name"
+                   required>
+
+            <br><br>
+
+            <input type="email"
+                   name="email"
+                   placeholder="Email"
+                   required>
+
+            <br><br>
+
+            <input type="text"
+                   name="phone"
+                   placeholder="Phone Number"
+                   required>
+
+            <br><br>
+
+            <textarea
+                name="skills"
+                rows="5"
+                cols="50"
+                placeholder="Skills"
+                required></textarea>
+
+            <br><br>
+
+            <textarea
+                name="education"
+                rows="5"
+                cols="50"
+                placeholder="Education"
+                required></textarea>
+
+            <br><br>
+
+            <textarea
+                name="projects"
+                rows="5"
+                cols="50"
+                placeholder="Projects"
+                required></textarea>
+
+            <br><br>
+
+            <textarea
+                name="experience"
+                rows="5"
+                cols="50"
+                placeholder="Experience"
+                required></textarea>
+
+            <br><br>
+
+            <select name="template">
+
+                <option value="modern">
+                    Modern Template
+                </option>
+
+                <option value="minimal">
+                    Minimal Template
+                </option>
+
+                <option value="tech">
+                    Tech Template
+                </option>
+
+            </select>
+
+            <br><br>
+
+            <button type="submit">
+
+                Generate Resume
+
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

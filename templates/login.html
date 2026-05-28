@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <nav class="navbar">
+
+        <h2>Resume Platform</h2>
+
+        <div>
+
+            <a href="/register">
+
+                Register
+
+            </a>
+
+        </div>
+
+    </nav>
+
+    <!-- =========================
+         LOGIN SECTION
+    ========================== -->
+
+    <div class="container">
+
+        <div class="card">
+
+            <h1>Login</h1>
+
+            <p>
+
+                Login to access your
+                ATS Resume Analyzer Platform.
+
+            </p>
+
+            <form action="/login"
+                  method="POST">
+
+                <!-- USERNAME -->
+
+                <input type="text"
+                       name="username"
+                       placeholder="Enter Username"
+                       required>
+
+                <br><br>
+
+                <!-- PASSWORD -->
+
+                <div style="position: relative;">
+
+    <input type="password"
+           id="password"
+           name="password"
+           placeholder="Enter Password"
+           required>
+
+    <span onclick="togglePassword()"
+          style="
+          position:absolute;
+          right:15px;
+          top:15px;
+          cursor:pointer;
+          color:black;">
+
+          👁
+
+    </span>
+
+</div>
+<script>
+
+function togglePassword() {
+
+    var passwordInput =
+        document.getElementById("password");
+
+    if (passwordInput.type === "password") {
+
+        passwordInput.type = "text";
+
+    }
+
+    else {
+
+        passwordInput.type = "password";
+
+    }
+}
+
+</script>
+
+                <!-- LOGIN BUTTON -->
+
+                <button type="submit">
+
+                    Login
+
+                </button>
+
+            </form>
+
+            <br>
+
+            <!-- REGISTER LINK -->
+
+            <p>
+
+                Don't have an account?
+
+                <a href="/register">
+
+                    Register Here
+
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <p>
+
+            Resume Platform © 2025
+
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

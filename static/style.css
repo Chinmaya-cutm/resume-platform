@@ -1,0 +1,335 @@
+body {
+
+    font-family: Arial, sans-serif;
+
+    margin: 0;
+
+    padding: 0;
+
+    color: white;
+
+    background: linear-gradient(
+        to right,
+        #141e30,
+        #243b55
+    );
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 20px 40px;
+
+    background: rgba(255,255,255,0.1);
+
+    backdrop-filter: blur(10px);
+}
+
+.navbar h2 {
+
+    margin: 0;
+
+    color: white;
+}
+
+.navbar a {
+
+    color: white;
+
+    margin-left: 20px;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+
+    color: #00c6ff;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+
+    text-align: center;
+
+    padding: 60px 20px;
+}
+
+.hero h1 {
+
+    font-size: 55px;
+
+    margin-bottom: 20px;
+
+    color: white;
+}
+
+.hero p {
+
+    font-size: 20px;
+
+    opacity: 0.9;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container {
+
+    width: 80%;
+
+    margin: auto;
+
+    padding: 30px;
+}
+
+/* =========================
+   HEADINGS
+========================= */
+
+h1 {
+
+    text-align: center;
+
+    margin-bottom: 20px;
+
+    font-size: 40px;
+
+    color: white;
+}
+
+h2 {
+
+    color: white;
+}
+
+p {
+
+    text-align: center;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card {
+
+    background: rgba(255, 255, 255, 0.1);
+
+    padding: 25px;
+
+    margin-top: 20px;
+
+    border-radius: 15px;
+
+    backdrop-filter: blur(10px);
+
+    box-shadow: 0px 4px 20px rgba(0,0,0,0.3);
+}
+
+/* =========================
+   FORM INPUTS
+========================= */
+
+input,
+textarea,
+select {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    margin-top: 10px;
+
+    font-size: 16px;
+
+    outline: none;
+
+    box-sizing: border-box;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+
+    background: linear-gradient(
+        to right,
+        #00c6ff,
+        #0072ff
+    );
+
+    color: white;
+
+    border: none;
+
+    padding: 14px 28px;
+
+    border-radius: 12px;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    font-weight: bold;
+}
+
+button:hover {
+
+    transform: scale(1.05);
+
+    opacity: 0.9;
+}
+
+/* =========================
+   TEXT DISPLAY
+========================= */
+
+pre {
+
+    white-space: pre-wrap;
+
+    word-wrap: break-word;
+
+    color: white;
+}
+
+/* =========================
+   LISTS
+========================= */
+
+ul {
+
+    list-style-type: none;
+
+    padding: 0;
+}
+
+li {
+
+    background: rgba(255,255,255,0.15);
+
+    color: white;
+
+    display: inline-block;
+
+    padding: 10px;
+
+    margin: 5px;
+
+    border-radius: 8px;
+}
+
+/* =========================
+   LINKS
+========================= */
+
+a {
+
+    text-decoration: none;
+}
+
+/* =========================
+   TEMPLATE THEMES
+========================= */
+
+.modern {
+
+    background: linear-gradient(
+        to right,
+        #141e30,
+        #243b55
+    );
+
+    color: white;
+}
+
+.minimal {
+
+    background: white;
+
+    color: black;
+}
+
+.minimal .card {
+
+    background: #f4f4f4;
+
+    color: black;
+}
+
+.minimal h1,
+.minimal h2,
+.minimal p,
+.minimal pre {
+
+    color: black;
+}
+
+.tech {
+
+    background: black;
+
+    color: #00ff99;
+}
+
+.tech .card {
+
+    background: rgba(0,255,153,0.1);
+
+    border: 1px solid #00ff99;
+}
+
+.tech h1,
+.tech h2,
+.tech p,
+.tech pre {
+
+    color: #00ff99;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+
+    text-align: center;
+
+    margin-top: 50px;
+
+    padding: 20px;
+
+    opacity: 0.7;
+}
+.welcome {
+
+    margin-left: 20px;
+
+    font-weight: bold;
+
+    color: #00c6ff;
+}
